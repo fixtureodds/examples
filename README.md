@@ -4,7 +4,7 @@ Football stat-market odds for your code and your AI agents: fouls, offsides, sho
 
 This repository shows how to call the [FixtureOdds](https://fixtureodds.com) JSON API and how to connect its MCP server to ChatGPT, Claude, Cursor, VS Code and other clients.
 
-[Docs](https://fixtureodds.com/docs) · [API reference](https://fixtureodds.com/docs/api) · [OpenAPI](https://fixtureodds.com/openapi.yaml) · [MCP server](https://fixtureodds.com/docs/mcp) · [Stat markets](https://fixtureodds.com/markets) · [Pricing](https://fixtureodds.com/pricing)
+[Docs](https://fixtureodds.com/docs) · [API reference](https://fixtureodds.com/docs/api) · [OpenAPI](https://fixtureodds.com/openapi.yaml) · [Python library](https://github.com/fixtureodds/fixtureodds-python) · [Node.js library](https://github.com/fixtureodds/fixtureodds-node) · [MCP server](https://fixtureodds.com/docs/mcp) · [Stat markets](https://fixtureodds.com/markets) · [Pricing](https://fixtureodds.com/pricing)
 
 ## Try it without an account
 
@@ -53,6 +53,34 @@ node node/quickstart.mjs
 ```
 
 The Python examples use only the standard library (`--plot` needs `pip install matplotlib`); the Node example needs Node.js 20 or later.
+
+## Official libraries
+
+For real projects, the official clients cover every endpoint, follow the cursor across pages, retry server errors and per-minute limits, and raise typed errors. Both are MIT-licensed:
+
+| Language | Install | Package and source |
+|---|---|---|
+| Python 3.10+ | `pip install fixtureodds` | [PyPI](https://pypi.org/project/fixtureodds/) · [fixtureodds/fixtureodds-python](https://github.com/fixtureodds/fixtureodds-python) |
+| TypeScript and JavaScript (Node.js 20+, Deno, Bun) | `npm install fixtureodds` | [npm](https://www.npmjs.com/package/fixtureodds) · [fixtureodds/fixtureodds-node](https://github.com/fixtureodds/fixtureodds-node) |
+
+```python
+from fixtureodds import FixtureOdds
+
+client = FixtureOdds(api_key="demo")
+for fixture in client.list_fixtures(family="corners", limit=5):
+    print(fixture["startsAt"], fixture["home"], "v", fixture["away"])
+```
+
+```ts
+import { FixtureOdds } from "fixtureodds";
+
+const client = new FixtureOdds({ apiKey: "demo" });
+for (const fixture of await client.listFixtures({ family: "corners", limit: 5 })) {
+  console.log(fixture.startsAt, fixture.home, "v", fixture.away);
+}
+```
+
+Without an explicit key, both read `FIXTUREODDS_API_KEY`, or the `FIXTUREODDS_KEY` used here.
 
 ## Connect an AI agent (MCP)
 
