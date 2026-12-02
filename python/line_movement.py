@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How a fixture's main total line moved: the Over price of the most balanced line, change by change.
 
-    export FIXTUREODDS_KEY=fo_live_...
+    export FIXTUREODDS_KEY=fo_live_...    # optional: without it the demo key is used
     python3 python/line_movement.py                      # next fixture with corners markets
     python3 python/line_movement.py ev_xxxxxxxxxxxx      # a fixture id from /fixtures
     python3 python/line_movement.py --family yellow_cards --plot
@@ -19,14 +19,15 @@ import urllib.request
 
 BASE = os.environ.get("FIXTUREODDS_BASE", "https://fixtureodds.com/api/v1").rstrip("/")
 SITE = os.environ.get("FIXTUREODDS_SITE", "1xbet")
-KEY = os.environ.get("FIXTUREODDS_KEY")
+KEY = os.environ.get("FIXTUREODDS_KEY") or "demo"
+USER_AGENT = "fixtureodds-examples/1.0 (+https://github.com/fixtureodds/examples)"
 FAMILIES = ["fouls", "offsides", "shots", "shots_on_target", "corners", "yellow_cards"]
 
 
 def get(path, **params):
     query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
     url = f"{BASE}{path}" + (f"?{query}" if query else "")
-    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json"})
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json", "User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             return json.load(response)
@@ -71,8 +72,8 @@ def main():
     parser.add_argument("--family", default="corners", choices=FAMILIES)
     parser.add_argument("--plot", action="store_true", help="draw a step chart (needs matplotlib)")
     args = parser.parse_args()
-    if not KEY:
-        sys.exit("Set FIXTUREODDS_KEY to an API key from https://fixtureodds.com/app/keys")
+    if KEY == "demo":
+        print("No FIXTUREODDS_KEY set: using the demo key (a few upcoming fixtures, no account needed).", file=sys.stderr)
 
     fixture_id = args.fixture
     if not fixture_id:

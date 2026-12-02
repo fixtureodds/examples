@@ -1,22 +1,20 @@
 // Upcoming fixtures on a site, following the cursor, counted by league.
 //
-//   export FIXTUREODDS_KEY=fo_live_...
+//   export FIXTUREODDS_KEY=fo_live_...    (optional: without it the demo key is used)
 //   node node/quickstart.mjs            (Node.js 20 or later, no dependencies)
 //
 // FIXTUREODDS_SITE picks the bookmaker (default: 1xbet).
 
 const base = (process.env.FIXTUREODDS_BASE ?? "https://fixtureodds.com/api/v1").replace(/\/+$/, "");
 const site = process.env.FIXTUREODDS_SITE ?? "1xbet";
-const key = process.env.FIXTUREODDS_KEY;
-if (!key) {
-  console.error("Set FIXTUREODDS_KEY to an API key from https://fixtureodds.com/app/keys");
-  process.exit(1);
-}
+const key = process.env.FIXTUREODDS_KEY || "demo";
+const userAgent = "fixtureodds-examples/1.0 (+https://github.com/fixtureodds/examples)";
+if (key === "demo") console.error("No FIXTUREODDS_KEY set: using the demo key (a few upcoming fixtures, no account needed).");
 
 async function get(path, params = {}) {
   const url = new URL(`${base}${path}`);
   for (const [k, v] of Object.entries(params)) if (v != null) url.searchParams.set(k, String(v));
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${key}`, Accept: "application/json" } });
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${key}`, Accept: "application/json", "User-Agent": userAgent } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${body.error?.code ?? "error"}: ${body.error?.message ?? res.statusText}`);
   console.error(`  quota left today: ${res.headers.get("x-ratelimit-remaining")}`);

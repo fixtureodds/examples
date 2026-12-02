@@ -6,6 +6,17 @@ This repository shows how to call the [FixtureOdds](https://fixtureodds.com) JSO
 
 [Docs](https://fixtureodds.com/docs) · [API reference](https://fixtureodds.com/docs/api) · [OpenAPI](https://fixtureodds.com/openapi.yaml) · [MCP server](https://fixtureodds.com/docs/mcp) · [Stat markets](https://fixtureodds.com/markets) · [Pricing](https://fixtureodds.com/pricing)
 
+## Try it without an account
+
+The key `demo` works without signing up:
+
+```bash
+curl "https://fixtureodds.com/api/v1/1xbet/fixtures?family=corners" \
+  -H "Authorization: Bearer demo"
+```
+
+It covers the next five upcoming fixtures that have stat markets (featured leagues first), with 7 days of price history, 10 requests a minute and 100 a day per IP address. Any other fixture returns `403 demo_limited`. The examples below use `demo` when `FIXTUREODDS_KEY` is not set, so you can clone and run them straight away.
+
 ## Get a key
 
 1. [Create an account](https://fixtureodds.com/app/signup) and start the free 3-day trial. No card or wallet needed.
@@ -45,7 +56,7 @@ The Python examples use only the standard library (`--plot` needs `pip install m
 
 ## Connect an AI agent (MCP)
 
-Server URL: `https://fixtureodds.com/mcp` (Streamable HTTP). Clients that support OAuth open a FixtureOdds page where you approve them; no key to copy. Others send an API key as `Authorization: Bearer` (or `x-api-key`).
+Server URL: `https://fixtureodds.com/mcp` (Streamable HTTP). Clients that support OAuth open a FixtureOdds page where you approve them; no key to copy. Others send an API key as `Authorization: Bearer` (or `x-api-key`); `demo` works here too, on the same five fixtures.
 
 | Client | How |
 |---|---|

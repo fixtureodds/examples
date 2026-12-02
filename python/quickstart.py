@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Upcoming fixtures with open fouls markets, then one fixture's fouls lines.
 
-    export FIXTUREODDS_KEY=fo_live_...
+    export FIXTUREODDS_KEY=fo_live_...    # optional: without it the demo key is used
     python3 python/quickstart.py
 
 Standard library only. FIXTUREODDS_SITE picks the bookmaker (default: 1xbet).
@@ -15,14 +15,15 @@ import urllib.request
 
 BASE = os.environ.get("FIXTUREODDS_BASE", "https://fixtureodds.com/api/v1").rstrip("/")
 SITE = os.environ.get("FIXTUREODDS_SITE", "1xbet")
-KEY = os.environ.get("FIXTUREODDS_KEY")
+KEY = os.environ.get("FIXTUREODDS_KEY") or "demo"
+USER_AGENT = "fixtureodds-examples/1.0 (+https://github.com/fixtureodds/examples)"
 
 
 def get(path, **params):
     """GET a FixtureOdds endpoint and return the JSON body; exit with the API's error message on failure."""
     query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
     url = f"{BASE}{path}" + (f"?{query}" if query else "")
-    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json"})
+    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json", "User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             return json.load(response)
@@ -35,8 +36,8 @@ def get(path, **params):
 
 
 def main():
-    if not KEY:
-        sys.exit("Set FIXTUREODDS_KEY to an API key from https://fixtureodds.com/app/keys")
+    if KEY == "demo":
+        print("No FIXTUREODDS_KEY set: using the demo key (a few upcoming fixtures, no account needed).", file=sys.stderr)
 
     sites = get("/sites")["data"]
     print("Sites in your plan:", ", ".join(s["code"] for s in sites) or "none")
