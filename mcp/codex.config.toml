@@ -1,0 +1,5 @@
+# ~/.codex/config.toml (Codex CLI, IDE extension and desktop app)
+# Sign in instead of using a key: codex mcp add fixtureodds --url https://fixtureodds.com/mcp && codex mcp login fixtureodds
+[mcp_servers.fixtureodds]
+url = "https://fixtureodds.com/mcp"
+bearer_token_env_var = "FIXTUREODDS_KEY"

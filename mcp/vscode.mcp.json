@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "fixtureodds-key",
+      "description": "FixtureOdds API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "fixtureodds": {
+      "type": "http",
+      "url": "https://fixtureodds.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:fixtureodds-key}"
+      }
+    }
+  }
+}

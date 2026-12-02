@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fixtureodds": {
+      "type": "http",
+      "url": "https://fixtureodds.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FIXTUREODDS_KEY}"
+      }
+    }
+  }
+}
