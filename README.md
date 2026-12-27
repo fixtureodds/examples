@@ -19,7 +19,7 @@ It covers the next five upcoming fixtures that have stat markets (featured leagu
 
 ## Get a key
 
-1. [Create an account](https://fixtureodds.com/app/signup) and start the free 3-day trial. No card or wallet needed.
+1. [Create an account](https://fixtureodds.com/app/signup) and start the free 7-day trial. No card or wallet needed.
 2. Create an API key in the dashboard. It is shown once.
 3. Keep it in your environment:
 
