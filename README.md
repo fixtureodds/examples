@@ -89,7 +89,7 @@ Server URL: `https://fixtureodds.com/mcp` (Streamable HTTP). Clients that suppor
 | Client | How |
 |---|---|
 | ChatGPT | On the web: chatgpt.com/plugins → **+** → **Add custom MCP server** → the URL above, authentication **OAuth** → approve FixtureOdds. Then pick it with `@` in a chat. |
-| Claude (web, desktop, mobile) | Customize → Connectors → **Add custom connector** → the URL above → Connect → approve. |
+| Claude (web, desktop, mobile) | Open [FixtureOdds in Claude's connector directory](https://claude.ai/directory/fixtureodds), connect it, then sign in and approve. |
 | Claude Code | [`mcp/claude-code.sh`](mcp/claude-code.sh), or commit [`mcp/project.mcp.json`](mcp/project.mcp.json) as `.mcp.json` |
 | Cursor | [`mcp/cursor.mcp.json`](mcp/cursor.mcp.json) in `~/.cursor/mcp.json`, then **Authenticate** |
 | VS Code (Copilot) | [`mcp/vscode.mcp.json`](mcp/vscode.mcp.json) as `.vscode/mcp.json` |
